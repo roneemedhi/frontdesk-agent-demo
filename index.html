@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrontDesk Agent — Lead Qualification & Appointment Setting Demo</title>
+<meta name="description" content="Simulated AI front-desk agent that qualifies leads, answers FAQs, scores intent and books appointment slots for dental, clinic, real estate and coaching businesses. Enquiry-only demo, no payments.">
+<meta property="og:title" content="FrontDesk Agent — qualify & book while you sleep">
+<meta property="og:description" content="Live simulated demo: chat qualification, lead scoring, FAQ and calendar booking.">
+<meta property="og:type" content="website"><meta property="og:image" content="public/og.svg">
+<link rel="icon" href="public/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/styles.css">
+<script src="https://auth.productbyronee.me/admin-check.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#demo">Skip to live demo</a>
+<div class="orb orb-a" aria-hidden="true"></div><div class="orb orb-b" aria-hidden="true"></div>
+<header class="nav" role="banner">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✦</span> FrontDesk<span>Agent</span></a>
+  <nav aria-label="Primary"><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#admin">Admin</a></nav>
+  <a class="btn btn-small" href="#enquiry">Enquire</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">For dental · clinic · real estate · coaching</p>
+    <h1>Every enquiry,<br><em>qualified &amp; booked</em><br>before your team wakes.</h1>
+    <p class="lede">A front-desk agent that chats like your best receptionist, asks the four questions that matter, scores intent in real time, and puts a real slot in the calendar. Try the full flow below — it is a simulation, no data leaves your browser.</p>
+    <div class="hero-cta"><a class="btn" href="#demo">▶ Run the 60-second demo</a><a class="btn btn-ghost" href="#admin">See the admin view</a></div>
+    <ul class="proof" aria-label="Demo highlights">
+      <li><strong>&lt;60s</strong><span>to a scored, booked lead</span></li>
+      <li><strong>24×7</strong><span>answers while you sleep</span></li>
+      <li><strong>0</strong><span>payments in this demo — enquiry only</span></li>
+    </ul>
+    <div class="verticals" role="tablist" aria-label="Choose your business type" id="verticalTabs"></div>
+  </section>
+
+  <section id="demo" class="demo" aria-label="Live simulated agent demo">
+    <div class="phone tilt" id="chatCard">
+      <div class="phone-head"><div class="avatar" id="bizAvatar">🦷</div>
+        <div><strong id="bizName">Brightpath Dental Studio</strong><small id="bizTag">Implants, aligners &amp; pain-free dentistry</small></div>
+        <span class="live"><i></i>Agent online</span></div>
+      <div class="chat" id="chat" aria-live="polite" aria-label="Agent conversation"></div>
+      <div class="chips" id="chips" aria-label="Quick replies"></div>
+      <form class="composer" id="composer">
+        <label class="sr" for="chatInput">Message the agent</label>
+        <input id="chatInput" autocomplete="off" placeholder="Type a reply… e.g. “I have tooth pain”">
+        <button class="btn btn-small" type="submit">Send</button>
+      </form>
+      <button class="restart" id="restart" type="button">↺ Restart conversation</button>
+    </div>
+
+    <aside class="panel score-panel" aria-label="Live lead score">
+      <h2>Lead score <span class="badge" id="gradeBadge">—</span></h2>
+      <div class="score-ring" id="scoreRing" style="--p:0"><strong id="scoreNum">0</strong><small>/ 100</small></div>
+      <div id="breakdown"></div>
+      <p class="next-action">Next best action<br><strong id="nextAction">Start the chat →</strong></p>
+      <div class="slot-box">
+        <h3>📅 Pick a slot</h3><div id="slots" class="slots"></div>
+        <button class="btn" id="confirmBooking" disabled>Confirm booking</button>
+        <p class="hint" id="bookingHint">Answer the agent, then choose a time. Sundays closed.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section id="how" class="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><span>01</span><h3>Greets &amp; qualifies</h3><p>Need, timeline, budget, contact — four questions, conversationally, in under a minute.</p></li>
+      <li><span>02</span><h3>Scores intent</h3><p>Transparent 0–100 scoring. Hot leads surface first, so your team calls the right person in 15 minutes.</p></li>
+      <li><span>03</span><h3>Books the slot</h3><p>Real calendar-style availability, confirmation in-chat, and the lead lands in admin instantly.</p></li>
+      <li><span>04</span><h3>You close</h3><p>Humans do the human part. The agent never takes payment — enquiry and booking only.</p></li>
+    </ol>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>FAQ the agent answers for you</h2>
+    <label class="sr" for="faqSearch">Search FAQs</label>
+    <input id="faqSearch" class="search" placeholder="Search FAQs… e.g. insurance">
+    <div id="faqList"></div>
+  </section>
+
+  <section id="admin" class="admin">
+    <div class="admin-head"><h2>Admin — leads inbox</h2>
+      <span class="badge badge-admin" id="adminBadge">Demo admin · full access</span></div>
+    <p class="hint">In production this view is gated by the shared admin sign-in (<code>auth.productbyronee.me</code>). In this public demo it is open with fictional leads so you can evaluate it — no password is hardcoded anywhere. Sample leads are fictional.</p>
+    <div class="stats" id="stats"></div>
+    <div class="admin-tools">
+      <label>Filter <select id="adminFilter"><option value="">All verticals</option></select></label>
+      <button class="btn btn-ghost btn-small" id="exportCsv" type="button">⬇ Export CSV</button>
+    </div>
+    <div class="table-wrap"><table id="leadTable">
+      <thead><tr><th>Lead</th><th>Business</th><th>Need</th><th>Score</th><th>Slot</th><th>Status</th></tr></thead>
+      <tbody></tbody></table></div>
+    <p class="hint" id="adminEmpty" hidden>No leads match this filter yet.</p>
+  </section>
+
+  <section id="enquiry" class="enquiry">
+    <h2>Want this on your website &amp; WhatsApp?</h2>
+    <p>Enquiry only — no payment is taken here, ever. Tell us about your business and Ronee replies personally.</p>
+    <form id="enquiryForm">
+      <label>Your name<input required name="name" autocomplete="name"></label>
+      <label>Business type<select name="vertical" id="enquiryVertical"></select></label>
+      <label>Monthly enquiries<select name="volume"><option>Under 50</option><option>50–200</option><option>200–1,000</option><option>1,000+</option></select></label>
+      <label class="wide">What should the agent handle?<textarea name="msg" rows="3" placeholder="e.g. Implant enquiries after hours, book consultations…"></textarea></label>
+      <button class="btn" type="submit">Save enquiry (demo)</button>
+      <p class="hint" id="enquiryDone" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer>© Ronee Medhi · <a href="https://productbyronee.me/">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/">LinkedIn</a></footer>
+<script type="module" src="src/main.js"></script>
+</body></html>

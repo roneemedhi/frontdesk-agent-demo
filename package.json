@@ -1,0 +1,15 @@
+{
+  "name": "frontdesk-agent-demo",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Lead qualification + appointment-setting agent demo for dental, clinic, real estate and coaching. Simulated, enquiry-only, no payments.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/logic.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
