@@ -4,7 +4,7 @@ A working, simulated front-desk agent for **dental, clinic, real estate and coac
 
 **Enquiry-only. No payments are taken anywhere in this app.** Demo data is fictional and stored only in the visitor's browser (`localStorage`); nothing is sent to a server.
 
-🚀 **Live Interactive Demo:** [Launch App](https://idempotent-order-engine.pages.dev)  
+🚀 **Live Interactive Demo:** [Launch App](https://frontdesk.productbyronee.me)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Run it (₹0, zero dependencies)
