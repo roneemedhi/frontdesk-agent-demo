@@ -42,4 +42,4 @@ The page includes `https://auth.productbyronee.me/admin-check.js` and listens fo
 
 This is a simulation: availability, leads and replies are scripted, so it proves the flow and scoring UX, not live AI quality or conversion. No earnings or booking-volume guarantee is made.
 
-MIT licensed. © Ronee Medhi · productbyronee.me · LinkedIn (https://www.linkedin.com/in/roneemedhi/)
+MIT licensed. © Ronee Medhi · productbyronee.me · [LinkedIn](https://www.linkedin.com/in/roneemedhi/)
