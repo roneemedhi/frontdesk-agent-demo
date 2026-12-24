@@ -4,9 +4,8 @@ A working, simulated front-desk agent for **dental, clinic, real estate and coac
 
 **Enquiry-only. No payments are taken anywhere in this app.** Demo data is fictional and stored only in the visitor's browser (`localStorage`); nothing is sent to a server.
 
-## Live Production App
-
-https://frontdesk.productbyronee.me
+🚀 **Live Interactive Demo:** [Launch App](https://frontdesk.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Run it (₹0, zero dependencies)
 
@@ -42,9 +41,5 @@ The page includes `https://auth.productbyronee.me/admin-check.js` and listens fo
 ## Honest limits
 
 This is a simulation: availability, leads and replies are scripted, so it proves the flow and scoring UX, not live AI quality or conversion. No earnings or booking-volume guarantee is made.
-
-## Full Executive Portfolio
-
-https://productbyronee.me
 
 MIT licensed. © Ronee Medhi · productbyronee.me · LinkedIn
