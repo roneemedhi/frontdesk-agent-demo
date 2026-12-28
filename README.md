@@ -1,45 +1,55 @@
-# FrontDesk Agent — Lead Qualification + Appointment-Setting Demo
+# FrontDesk Agent
 
-A working, simulated front-desk agent for **dental, clinic, real estate and coaching** businesses. It qualifies a lead in a chat (need → timeline → budget → name → phone), scores intent transparently (0–100, Hot/Warm/Cold), answers FAQs, books a calendar-style slot, and drops the lead into an admin inbox with status management and CSV export.
+> A simulated front-desk agent that qualifies an enquiry in chat, scores intent, and books a slot.
 
-**Enquiry-only. No payments are taken anywhere in this app.** Demo data is fictional and stored only in the visitor's browser (`localStorage`); nothing is sent to a server.
+Small service businesses lose enquiries after hours, and the ones that do arrive often lack the four answers needed to act: need, timeline, budget and contact details. This demo shows that first conversation end to end, in the browser.
 
-🚀 **Live Interactive Demo:** [Launch App](https://frontdesk.productbyronee.me)  
+🚀 **Live Interactive Demo:** [Launch App](https://frontdesk.productbyronee.me)
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
-## Run it (₹0, zero dependencies)
+![FrontDesk Agent home screen, Every enquiry, qualified and booked before your team wakes, with Run the 60-second demo and See the admin view buttons and dental, clinic, real estate and coaching options](docs/preview-desktop.jpg)
+
+## Who it is for
+
+Owners and operators of dental, clinic, real estate and coaching businesses who want to see how an automated first response could qualify and book enquiries, and product builders studying that flow.
+
+## What it does
+
+- **Guided qualification chat:** asks about need, timeline, budget, name and phone, with quick-reply chips and free-text parsing.
+- **Transparent lead scoring:** scores intent from 0 to 100, labelled Hot, Warm or Cold, with a visible breakdown.
+- **FAQ answers:** answers common questions for each of the four business types from scripted data.
+- **Slot picker:** offers calendar-style appointment slots, with Sundays closed, and confirms in chat.
+- **Admin inbox:** shows the lead with status management and CSV export, using fictional sample leads.
+- **Enquiry form:** captures interest in a real setup, with no payment taken anywhere in the app.
+
+## What to try first
+
+1. Pick a business type, then run the demo chat as a customer with a real need and budget.
+2. Watch the lead score change as you answer, then choose a slot to confirm the booking.
+3. Open the admin view to see the lead land in the inbox, and export it as CSV.
+
+## Status
+
+Simulated demo, enquiry only. Availability, leads and replies are scripted, so it proves the flow and scoring experience, not live AI quality or conversion. Demo data is fictional, stored only in your browser, and nothing is sent to a server. No payments are taken anywhere in this app, and no earnings or booking-volume guarantee is made.
+
+## Run locally
+
+Requires Node 18 or later. There are no dependencies to install.
 
 ```bash
 npm run dev     # http://localhost:5173
-npm test        # node:test unit tests for scoring / slots / parsing / XSS escaping
-npm run build   # copies static app to dist/
+npm test        # unit tests for scoring, slots, parsing and escaping
+npm run build   # copies the static app to dist/
 ```
 
-Requires Node ≥ 18. No `npm install` needed — vanilla JS/CSS by design, so it can be hosted on any static free tier after approval.
+## Tech stack
 
-## What's inside
+Vanilla JavaScript and CSS, with pure logic in `src/logic.js`, the chat and admin interface in `src/main.js`, and zero-dependency scripts for serving and building.
 
-| Piece | Detail |
-|---|---|
-| `src/logic.js` | Pure, tested logic: vertical scripts, FAQ data, lead scoring, intent parsing, slot generation, seed leads |
-| `src/main.js` | Chat state machine, quick-reply chips + free-text parsing, score ring/breakdown, slot picker, admin inbox, CSV export, enquiry form |
-| `src/styles.css` | Original editorial design (ivory / deep teal / coral / gold, serif display type), floating nav pill, 3D-tilt chat card, dark mode, reduced-motion, responsive phone → ultrawide |
-| `tests/` | 7 unit tests covering hot/cold scoring, slot rules (no Sundays), intent parsing, XSS escaping |
-| `scripts/` | Zero-dependency dev server + static build |
+## Contributing
 
-## Admin access
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first and run `npm test` before submitting. Keep the demo simulated and enquiry only, with no secrets, personal data or payment integrations.
 
-The page includes `https://auth.productbyronee.me/admin-check.js` and listens for the `admin-unlocked` event to show full-access admin state. **No password is hardcoded** — in production the admin view must be gated server-side by that shared auth service. In this public demo the inbox is visible with fictional leads (fictional leads) so it can be evaluated end to end.
+## Licence
 
-## Production path (not in this demo, needs approval first)
-
-1. Server-side LLM + business knowledge base (RAG with citations) replacing the scripted state machine, with hallucination guardrails and human handoff.
-2. Real calendar (Google Calendar / Cal.com) + WhatsApp Business API for confirmations and reminders.
-3. CRM/webhook push for Hot leads, consent + DPDP-compliant data handling, audit logs.
-4. Payments only if/when explicitly approved with fixed-amount, server-verified links — never payer-entered amounts.
-
-## Honest limits
-
-This is a simulation: availability, leads and replies are scripted, so it proves the flow and scoring UX, not live AI quality or conversion. No earnings or booking-volume guarantee is made.
-
-MIT licensed. © Ronee Medhi · [productbyronee.me](https://productbyronee.me) · [LinkedIn](https://www.linkedin.com/in/roneemedhi)
+The [LICENSE](LICENSE) file contains MIT License text, copyright Ronee Medhi. GitHub currently reports the licence as NOASSERTION, so read the file itself for the exact wording.
