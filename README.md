@@ -9,6 +9,8 @@ Small service businesses lose enquiries after hours, and the ones that do arrive
 
 ![FrontDesk Agent home screen, Every enquiry, qualified and booked before your team wakes, with Run the 60-second demo and See the admin view buttons and dental, clinic, real estate and coaching options](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Who it is for
 
 Owners and operators of dental, clinic, real estate and coaching businesses who want to see how an automated first response could qualify and book enquiries, and product builders studying that flow.
