@@ -54,22 +54,36 @@ export const TIMELINES = ['Today / urgent','This week','This month','Just resear
 const TIMELINE_SCORE = {'Today / urgent':30,'This week':24,'This month':14,'Just researching':4};
 const BUDGET_SCORE = [6,14,22,26,8]; // by index in vertical.budgets
 
+export const MAX_INPUT = 1000000;
+export function clampNumber(value, min = 0, max = MAX_INPUT) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return min;
+  return Math.min(max, Math.max(min, n));
+}
+const asText = (v, max = 1000) => typeof v === 'string' ? v.slice(0, max) : '';
 export function scoreLead(a = {}) {
+  if (!a || typeof a !== 'object') a = {};
   const breakdown = { need:0, timeline:0, budget:0, contact:0, slot:0 };
-  if (a.need) breakdown.need = /urgent|pain|today|site visit|discovery/i.test(a.need) ? 24 : 18;
-  breakdown.timeline = TIMELINE_SCORE[a.timeline] || 0;
-  if (typeof a.budgetIndex === 'number') breakdown.budget = BUDGET_SCORE[a.budgetIndex] ?? 0;
-  if (a.phone && /^[+\d][\d\s-]{7,}$/.test(a.phone.trim())) breakdown.contact += 8;
-  if (a.name && a.name.trim().length >= 2) breakdown.contact += 4;
+  const need = asText(a.need, 200);
+  if (need) breakdown.need = /urgent|pain|today|site visit|discovery/i.test(need) ? 24 : 18;
+  breakdown.timeline = TIMELINE_SCORE[asText(a.timeline, 100)] || 0;
+  // Budget index is clamped through 0..1,000,000, then to the real options.
+  if (a.budgetIndex !== undefined && a.budgetIndex !== null && Number.isFinite(Number(a.budgetIndex))) {
+    const idx = Math.min(BUDGET_SCORE.length - 1, Math.floor(clampNumber(a.budgetIndex)));
+    breakdown.budget = BUDGET_SCORE[idx] ?? 0;
+  }
+  const phone = asText(a.phone, 40), name = asText(a.name, 100);
+  if (phone && /^[+\d][\d\s-]{7,}$/.test(phone.trim())) breakdown.contact += 8;
+  if (name.trim().length >= 2) breakdown.contact += 4;
   if (a.slot) breakdown.slot = 8;
-  const total = Math.min(100, Object.values(breakdown).reduce((s,v)=>s+v,0));
+  const total = Math.round(clampNumber(Object.values(breakdown).reduce((s,v)=>s+v,0), 0, 100));
   const grade = total >= 70 ? 'Hot' : total >= 45 ? 'Warm' : 'Cold';
   const nextAction = grade==='Hot' ? 'Call within 15 minutes' : grade==='Warm' ? 'WhatsApp + call today' : 'Nurture sequence';
   return { total, grade, breakdown, nextAction };
 }
 
 export function parseFreeText(text='') {
-  const t = text.toLowerCase();
+  const t = asText(text, 10000).toLowerCase();
   if (/\b(price|cost|fee|charge|how much)\b/.test(t)) return 'pricing';
   if (/\b(book|appointment|slot|visit|schedule)\b/.test(t)) return 'booking';
   if (/\b(pain|urgent|emergency|today|asap)\b/.test(t)) return 'urgent';
@@ -78,6 +92,9 @@ export function parseFreeText(text='') {
 }
 
 export function generateSlots(now = new Date(), days = 5) {
+  // Days clamped through 0..1,000,000, then to a sane demo window.
+  days = Math.min(10, Math.max(1, Math.floor(clampNumber(days))));
+  if (!(now instanceof Date) || !Number.isFinite(now.getTime())) now = new Date();
   const times = ['09:30','11:00','12:30','15:00','16:30','18:00'];
   const out = [];
   for (let d=1; out.length<days && d<14; d++) {
@@ -101,3 +118,29 @@ export const SEED_LEADS = [
   { id:'L-1040', name:'Demo Lead C', vertical:'coaching', need:'Career switch', timeline:'This month', budgetIndex:1, phone:'+91 97XXX XX512', slot:'', status:'Nurturing', source:'Website chat' },
   { id:'L-1039', name:'Demo Lead D', vertical:'clinic', need:'Physio / back pain', timeline:'This week', budgetIndex:2, phone:'+91 96XXX XX731', slot:'Day after 09:30', status:'Booked', source:'Google profile (simulated)' },
 ].map(l => ({ ...l, ...scoreLead(l) }));
+
+// Repair stored leads: cap the list, cap every string, recompute scores so
+// a corrupted or hand-edited localStorage value can never show NaN.
+export function sanitizeLeads(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter((l) => l && typeof l === 'object').slice(0, 100).map((l, i) => {
+    const clean = {
+      id: asText(l.id, 40) || `L-demo-${i + 1}`,
+      name: asText(l.name, 100) || 'Demo lead',
+      vertical: VERTICALS[l.vertical] ? l.vertical : 'dental',
+      need: asText(l.need, 200), timeline: asText(l.timeline, 100),
+      budgetIndex: Math.min(4, Math.floor(clampNumber(l.budgetIndex))),
+      phone: asText(l.phone, 40), slot: asText(l.slot, 100),
+      status: ['New','Hot — call now','Booked','Nurturing','Closed'].includes(l.status) ? l.status : 'New',
+      source: asText(l.source, 100) || 'Website chat',
+    };
+    return { ...clean, ...scoreLead(clean) };
+  });
+}
+export function sanitizeEnquiries(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter((e) => e && typeof e === 'object').slice(-100).map((e) => ({
+    name: asText(e.name, 100), vertical: VERTICALS[e.vertical] ? e.vertical : 'dental',
+    volume: asText(e.volume, 50), msg: asText(e.msg, 2000), at: asText(e.at, 40),
+  })).filter((e) => e.name || e.msg);
+}

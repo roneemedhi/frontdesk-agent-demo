@@ -1,0 +1,18 @@
+import assert from "node:assert";
+import { clampNumber, scoreLead, parseFreeText, generateSlots, sanitizeLeads, sanitizeEnquiries } from "../src/logic.js";
+assert.equal(clampNumber(2000000), 1000000);
+assert.equal(clampNumber(-1), 0);
+assert.equal(clampNumber(NaN), 0);
+assert.ok(scoreLead({ need: 42, name: null, phone: {}, budgetIndex: 1000000 }).total <= 100);
+assert.ok(scoreLead(null).total === 0);
+assert.equal(parseFreeText(null), "general");
+assert.equal(parseFreeText("x".repeat(20000) + " price"), "general");
+assert.equal(generateSlots(new Date("invalid"), 1000000).length, 10);
+assert.equal(generateSlots(new Date("2026-12-23T10:00:00"), -5).length, 1);
+const leads = sanitizeLeads([{ name: "A".repeat(500), vertical: "nope", budgetIndex: 999999, total: NaN }, null, "x"]);
+assert.equal(leads.length, 1);
+assert.equal(leads[0].name.length, 100);
+assert.ok(Number.isFinite(leads[0].total));
+assert.deepEqual(sanitizeLeads("nope"), []);
+assert.equal(sanitizeEnquiries([{ name: "A", msg: "m".repeat(5000) }])[0].msg.length, 2000);
+console.log("frontdesk-agent-demo edge tests passed");
