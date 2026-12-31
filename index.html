@@ -8,7 +8,7 @@
 <meta property="og:description" content="Live simulated demo: chat qualification, lead scoring, FAQ and calendar booking.">
 <meta property="og:type" content="website"><meta property="og:image" content="public/og.svg">
 <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="src/styles.css">
+<script src="theme.js"></script><link rel="stylesheet" href="src/styles.css">
 <script src="https://auth.productbyronee.me/admin-check.js" defer></script>
 </head>
 <body>
@@ -17,7 +17,7 @@
 <header class="nav" role="banner">
   <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✦</span> FrontDesk<span>Agent</span></a>
   <nav aria-label="Primary"><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#admin">Admin</a></nav>
-  <a class="btn btn-small" href="#enquiry">Enquire</a>
+  <button class="btn btn-ghost btn-small theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Dark</button><a class="btn btn-small" href="#enquiry">Enquire</a>
 </header>
 
 <main id="top">
@@ -43,7 +43,7 @@
       <div class="chips" id="chips" aria-label="Quick replies"></div>
       <form class="composer" id="composer">
         <label class="sr" for="chatInput">Message the agent</label>
-        <input id="chatInput" autocomplete="off" placeholder="Type a reply… e.g. “I have tooth pain”">
+        <input id="chatInput" autocomplete="off" maxlength="1000" placeholder="Type a reply… e.g. “I have tooth pain”">
         <button class="btn btn-small" type="submit">Send</button>
       </form>
       <button class="restart" id="restart" type="button">↺ Restart conversation</button>
@@ -75,7 +75,7 @@
   <section id="faq" class="faq">
     <h2>FAQ the agent answers for you</h2>
     <label class="sr" for="faqSearch">Search FAQs</label>
-    <input id="faqSearch" class="search" placeholder="Search FAQs… e.g. insurance">
+    <input id="faqSearch" class="search" maxlength="200" placeholder="Search FAQs… e.g. insurance">
     <div id="faqList"></div>
   </section>
 
@@ -98,10 +98,10 @@
     <h2>Want this on your website &amp; WhatsApp?</h2>
     <p>Enquiry only — no payment is taken here, ever. Tell us about your business and Ronee replies personally.</p>
     <form id="enquiryForm">
-      <label>Your name<input required name="name" autocomplete="name"></label>
+      <label>Your name<input required name="name" autocomplete="name" maxlength="100"></label>
       <label>Business type<select name="vertical" id="enquiryVertical"></select></label>
       <label>Monthly enquiries<select name="volume"><option>Under 50</option><option>50–200</option><option>200–1,000</option><option>1,000+</option></select></label>
-      <label class="wide">What should the agent handle?<textarea name="msg" rows="3" placeholder="e.g. Implant enquiries after hours, book consultations…"></textarea></label>
+      <label class="wide">What should the agent handle?<textarea name="msg" rows="3" maxlength="2000" placeholder="e.g. Implant enquiries after hours, book consultations…"></textarea></label>
       <button class="btn" type="submit">Save enquiry (demo)</button>
       <p class="hint" id="enquiryDone" role="status"></p>
     </form>

@@ -1,4 +1,4 @@
-import { VERTICALS, TIMELINES, scoreLead, parseFreeText, generateSlots, escapeHtml, SEED_LEADS } from './logic.js';
+import { VERTICALS, TIMELINES, scoreLead, parseFreeText, generateSlots, escapeHtml, SEED_LEADS, sanitizeLeads, sanitizeEnquiries } from './logic.js';
 
 const $ = s => document.querySelector(s);
 const store = {
@@ -6,7 +6,8 @@ const store = {
   set leads(v){ try { localStorage.setItem('frontdesk-leads', JSON.stringify(v)); } catch {} },
 };
 let vertical = 'dental';
-let leads = store.leads || structuredClone(SEED_LEADS);
+let leads = sanitizeLeads(store.leads);
+if (!leads.length) leads = structuredClone(SEED_LEADS);
 let answers, step, selectedSlot;
 
 const STEPS = [
@@ -108,7 +109,7 @@ $('#faqSearch').oninput=e=>renderFaq(e.target.value);
 $('#restart').onclick=()=>setVertical(vertical);
 
 $('#composer').onsubmit=e=>{
-  e.preventDefault(); const input=$('#chatInput'); const text=input.value.trim(); if(!text) return; input.value='';
+  e.preventDefault(); const input=$('#chatInput'); const text=input.value.trim().slice(0,1000); if(!text) return; input.value='';
   const s=STEPS[step];
   if(s && !s.slotStep && !s.options){ answer(text); return; }
   if(s?.options){ const match=s.options(VERTICALS[vertical]).find(o=>o.toLowerCase().includes(text.toLowerCase())||text.toLowerCase().includes(o.split(' ')[0].toLowerCase()));
@@ -145,9 +146,13 @@ $('#exportCsv').onclick=()=>{
 
 $('#enquiryForm').onsubmit=e=>{
   e.preventDefault(); const data=Object.fromEntries(new FormData(e.target));
-  try{ const all=JSON.parse(localStorage.getItem('frontdesk-enquiries')||'[]'); all.push({...data,at:new Date().toISOString()});
-    localStorage.setItem('frontdesk-enquiries',JSON.stringify(all)); }catch{}
-  $('#enquiryDone').textContent=`✅ Thanks ${data.name} — enquiry saved in this demo browser. In production this would notify Ronee directly. No payment taken.`;
+  const clean={name:String(data.name||'').trim().slice(0,100),vertical:String(data.vertical||'').slice(0,50),
+    volume:String(data.volume||'').slice(0,50),msg:String(data.msg||'').trim().slice(0,2000)};
+  if(!clean.name){ $('#enquiryDone').textContent='Please add your name so the enquiry can be saved.'; return; }
+  try{ const all=sanitizeEnquiries(JSON.parse(localStorage.getItem('frontdesk-enquiries')||'[]'));
+    all.push({...clean,at:new Date().toISOString()});
+    localStorage.setItem('frontdesk-enquiries',JSON.stringify(sanitizeEnquiries(all))); }catch{}
+  $('#enquiryDone').textContent=`✅ Thanks ${clean.name} — enquiry saved in this demo browser. In production this would notify Ronee directly. No payment taken.`;
   e.target.reset();
 };
 
@@ -155,12 +160,24 @@ $('#enquiryForm').onsubmit=e=>{
 window.addEventListener('admin-unlocked', ()=>{ $('#adminBadge').textContent='✓ Admin unlocked via auth.productbyronee.me · full access'; });
 document.addEventListener('admin-unlocked', ()=>{ $('#adminBadge').textContent='✓ Admin unlocked via auth.productbyronee.me · full access'; });
 
-// Gentle 3D tilt on the chat card (desktop pointer only, reduced-motion respected).
-const card=$('#chatCard');
-if(matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-  card.addEventListener('mousemove',e=>{ const r=card.getBoundingClientRect();
-    card.style.transform=`perspective(1100px) rotateY(${((e.clientX-r.left)/r.width-.5)*3}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*3}deg)`; });
-  card.addEventListener('mouseleave',()=>card.style.transform='');
-}
-
 setVertical('dental'); renderAdmin();
+
+// Theme toggle: theme.js set data-theme before paint; keep the button in sync.
+(function () {
+  var btn = document.querySelector('.theme-toggle');
+  if (!btn) return;
+  function sync() {
+    var dark = document.documentElement.dataset.theme === 'dark';
+    btn.textContent = dark ? 'Light' : 'Dark';
+    btn.setAttribute('aria-pressed', String(dark));
+    btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  btn.addEventListener('click', function () {
+    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    document.documentElement.style.colorScheme = next;
+    try { localStorage.setItem('frontdesk-agent-demo:theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
